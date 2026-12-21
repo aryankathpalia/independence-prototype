@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technician App - Inspection - Independence ITM Platform</title>
+  <script src="assets/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-crimson': '#C41230',
+        'on-brand-crimson': '#FFFFFF',
+        'brand-crimson-tint': '#FEF2F2',
+        'on-brand-crimson-tint': '#991B1B',
+        'brand-blue': '#0066A4',
+        'on-brand-blue': '#FFFFFF',
+        'brand-blue-tint': '#EFF6FF',
+        'on-brand-blue-tint': '#004A79',
+        'sidebar-navy': '#14233C',
+        'on-sidebar-navy': '#F8FAFC',
+        'sidebar-navy-hover': '#1E3254',
+        'on-sidebar-navy-hover': '#FFFFFF',
+        'sidebar-navy-muted': '#94A3B8',
+        'status-critical': '#C2410C',
+        'on-status-critical': '#FFFFFF',
+        'status-critical-tint': '#FFF7ED',
+        'on-status-critical-tint': '#9A3412',
+        'status-warning': '#B45309',
+        'on-status-warning': '#FFFFFF',
+        'status-warning-tint': '#FEF3C7',
+        'on-status-warning-tint': '#92400E',
+        'status-success': '#15803D',
+        'on-status-success': '#FFFFFF',
+        'status-success-tint': '#DCFCE7',
+        'on-status-success-tint': '#166534',
+        'status-neutral': '#475569',
+        'on-status-neutral': '#FFFFFF',
+        'status-neutral-tint': '#F1F5F9',
+        'on-status-neutral-tint': '#334155',
+        'light-primary': '#0066A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#004A79',
+        'light-secondary': '#C41230',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF2F2',
+        'light-on-secondary-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#C41230',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar-width': '224px',
+        'drawer-width': '384px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-slide': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="assets/0c6ec1a12c79.css" rel="stylesheet">
+  <link href="assets/0e5e94c426e8.css" rel="stylesheet">
+  <link href="assets/1ec97bfb6531.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Tablet Field Header, min 44px touch targets) -->
+    <header class="bg-sidebar-navy text-on-sidebar-navy border-b border-sidebar-navy-hover px-lg py-md flex flex-wrap items-center justify-between gap-md sticky top-0 z-20">
+      <div class="flex items-center gap-md min-w-0">
+        <a href="../inspection-report/InspectionReport.html" aria-label="Back to inspection overview" class="inline-flex items-center justify-center w-11 h-11 rounded bg-sidebar-navy-hover text-on-sidebar-navy hover:bg-brand-blue transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <div class="font-title text-title-md text-on-sidebar-navy truncate" data-design-text-token="title-md">Riverside Medical Offices, 1450 Example St</div>
+          <div class="font-body text-body-sm text-sidebar-navy-muted" data-design-text-token="body-sm">Annual Fire Alarm, NFPA 72</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-lg">
+        <!-- Offline Sync Status Pill -->
+        <div class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-status-warning-tint text-on-status-warning-tint font-label text-label-sm tabular-nums" role="status">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+          <span data-design-text-token="label-sm">Offline, 3 changes saved on device</span>
+        </div>
+
+        <!-- Section Progress -->
+        <div class="flex flex-col gap-xs min-w-[200px]">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-sidebar-navy tabular-nums" data-design-text-token="label-sm">Section 5 of 13, 62% complete</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-sidebar-navy-hover overflow-hidden">
+            <div class="h-full bg-brand-blue rounded-full" style="width: 62%;"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Tablet Workspace (30% Left Sections, 70% Right Form) -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+
+      <!-- Left Column (30% -> 4 cols of 12): Numbered Form Sections -->
+      <aside aria-label="Inspection form sections" class="lg:col-span-4 bg-light-surface border-r border-light-outline-variant p-md flex flex-col gap-xs">
+        <div class="px-sm py-xs font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">City Form Sections (TP_009_F)</div>
+
+        <nav aria-label="Form sections" class="flex flex-col gap-xs">
+          <!-- 1 -->
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center justify-between gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-success shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">1 Owner&#39;s section</span>
+            </span>
+            <span class="font-body text-body-sm text-status-success" data-design-text-token="body-sm">Done</span>
+          </button>
+
+          <!-- 2 -->
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center justify-between gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-status-success shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">2 Control equipment</span>
+            </span>
+            <span class="font-body text-body-sm text-status-success" data-design-text-token="body-sm">Done</span>
+          </button>
+
+          <!-- 3 -->
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center justify-between gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-crimson shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">3 Panel and power</span>
+            </span>
+            <span class="px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 issue</span>
+          </button>
+
+          <!-- 4 -->
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center justify-between gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-crimson shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">4 Initiating devices</span>
+            </span>
+            <span class="px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 issue</span>
+          </button>
+
+          <!-- 5 (Active) -->
+          <button type="button" aria-current="step" class="w-full min-h-11 px-md py-sm rounded bg-brand-blue text-on-brand-blue flex items-center justify-between gap-sm text-left">
+            <span class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-on-brand-blue shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">5 Notification appliances</span>
+            </span>
+            <span class="font-label text-label-sm text-on-brand-blue" data-design-text-token="label-sm">Active</span>
+          </button>
+
+          <!-- 6 - 13 -->
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">6 Auxiliary functions</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">7 Monitoring</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">8 Device test record</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">9 Deficiencies</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">10 Recommendations</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">11 Restore to normal</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">12 Notes</span>
+          </button>
+
+          <button type="button" class="w-full min-h-11 px-md py-sm rounded flex items-center gap-sm text-left hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-outline shrink-0" aria-hidden="true"></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">13 Sign-off</span>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Right Column (70% -> 8 cols of 12): Section 5 Questions -->
+      <main class="lg:col-span-8 p-xl flex flex-col gap-lg">
+        <header class="flex items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">5 Notification appliances</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tap Yes, No, or N/A for each inspection item.</p>
+          </div>
+          <span class="px-md py-xs rounded-sm bg-light-surface border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TP_009_F 7(A)</span>
+        </header>
+
+        <div class="flex flex-col gap-md">
+
+          <!-- Question Row 1: Yes -->
+          <article class="bg-light-surface border border-light-outline-variant rounded p-lg flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Notification appliances tested</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TP_009_F 7(A)</span>
+            </div>
+            <div role="group" aria-label="Notification appliances tested" class="inline-flex rounded border border-light-outline bg-light-surface-container-low p-xs gap-xs">
+              <button type="button" data-choice="yes" aria-pressed="true" class="seg-btn min-h-11 px-lg rounded-sm bg-status-success text-on-status-success font-label text-label-lg">
+                <span data-design-text-token="label-lg">Yes</span>
+              </button>
+              <button type="button" data-choice="no" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">No</span>
+              </button>
+              <button type="button" data-choice="na" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">N/A</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Question Row 2: Yes -->
+          <article class="bg-light-surface border border-light-outline-variant rounded p-lg flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Audible appliances</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TP_009_F 7(A)</span>
+            </div>
+            <div role="group" aria-label="Audible appliances" class="inline-flex rounded border border-light-outline bg-light-surface-container-low p-xs gap-xs">
+              <button type="button" data-choice="yes" aria-pressed="true" class="seg-btn min-h-11 px-lg rounded-sm bg-status-success text-on-status-success font-label text-label-lg">
+                <span data-design-text-token="label-lg">Yes</span>
+              </button>
+              <button type="button" data-choice="no" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">No</span>
+              </button>
+              <button type="button" data-choice="na" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">N/A</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Question Row 3: No (Highlighted Red + Expanded Deficiency Required Block) -->
+          <article class="bg-brand-crimson-tint/40 border-2 border-brand-crimson rounded p-lg flex flex-col gap-lg">
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Visible appliances (strobes)</h2>
+                <span class="font-mono text-mono-sm text-on-brand-crimson-tint" data-design-text-token="mono-sm">TP_009_F 7(A)</span>
+              </div>
+              <div role="group" aria-label="Visible appliances (strobes)" class="inline-flex rounded border border-brand-crimson/30 bg-light-surface p-xs gap-xs">
+                <button type="button" data-choice="yes" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Yes</span>
+                </button>
+                <button type="button" data-choice="no" aria-pressed="true" class="seg-btn min-h-11 px-lg rounded-sm bg-brand-crimson text-on-brand-crimson font-label text-label-lg">
+                  <span data-design-text-token="label-lg">No</span>
+                </button>
+                <button type="button" data-choice="na" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+                  <span data-design-text-token="label-lg">N/A</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expanded Deficiency Required Block -->
+            <div class="bg-light-surface border border-brand-crimson/30 rounded p-lg flex flex-col gap-md">
+              <div class="flex items-center justify-between border-b border-light-outline-variant pb-sm">
+                <span class="inline-flex items-center gap-xs font-label text-label-lg text-brand-crimson">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">error</span>
+                  <span data-design-text-token="label-lg">Deficiency required</span>
+                </span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Auto-linked to report &amp; tracker</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Location</span>
+                  <input type="text" value="2nd FL, Suite 230 corridor" class="min-h-11 rounded border border-light-outline bg-light-surface px-md text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+                </label>
+
+                <label class="flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Device</span>
+                  <input type="text" value="Horn/strobe" class="min-h-11 rounded border border-light-outline bg-light-surface px-md text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+                </label>
+              </div>
+
+              <!-- Severity Selector -->
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Severity</span>
+                <div role="group" aria-label="Deficiency severity" class="grid grid-cols-3 gap-sm">
+                  <button type="button" aria-pressed="true" class="sev-btn min-h-11 px-md rounded border-2 border-brand-crimson bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-lg">
+                    <span data-design-text-token="label-lg">Impairment</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="sev-btn min-h-11 px-md rounded border border-light-outline bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+                    <span data-design-text-token="label-lg">Critical</span>
+                  </button>
+                  <button type="button" aria-pressed="false" class="sev-btn min-h-11 px-md rounded border border-light-outline bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg">
+                    <span data-design-text-token="label-lg">Non-critical</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Photo Tile + Note -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-md items-start">
+                <div class="sm:col-span-5 flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Photo Evidence</span>
+                  <div class="flex items-center gap-sm">
+                    <button type="button" class="min-h-11 px-md rounded border border-light-outline bg-light-surface-container-low hover:bg-light-surface-container inline-flex items-center gap-xs font-label text-label-md text-light-on-surface shrink-0">
+                      <span class="material-symbols-outlined text-[20px] text-brand-blue" aria-hidden="true">photo_camera</span>
+                      <span data-design-text-token="label-md">Add photo</span>
+                    </button>
+                    <div class="w-24 h-14 rounded overflow-hidden border border-light-outline-variant shrink-0">
+                      <img src="assets/tech_photo.png" alt="Horn strobe in 2nd FL Suite 230 corridor" class="w-full h-full object-cover">
+                    </div>
+                  </div>
+                </div>
+
+                <label class="sm:col-span-7 flex flex-col gap-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Technician Note</span>
+                  <textarea rows="2" class="rounded border border-light-outline bg-light-surface p-sm text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">Strobe did not flash on alarm, horn operated</textarea>
+                </label>
+              </div>
+
+              <!-- Create Repair Quote Toggle -->
+              <div class="pt-sm border-t border-light-outline-variant flex items-center justify-between gap-md">
+                <div>
+                  <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Create repair quote</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Flag for service office quoting upon sync</div>
+                </div>
+                <button id="quote-toggle" type="button" role="switch" aria-checked="true" aria-label="Create repair quote" class="min-w-11 min-h-11 inline-flex items-center justify-center">
+                  <span class="w-12 h-7 rounded-full bg-brand-blue p-1 flex items-center justify-end transition-colors duration-state-change">
+                    <span class="w-5 h-5 rounded-full bg-on-brand-blue"></span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Question Row 4: N/A -->
+          <article class="bg-light-surface border border-light-outline-variant rounded p-lg flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Speakers / voice clarity</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">TP_009_F 7(A)</span>
+            </div>
+            <div role="group" aria-label="Speakers / voice clarity" class="inline-flex rounded border border-light-outline bg-light-surface-container-low p-xs gap-xs">
+              <button type="button" data-choice="yes" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">Yes</span>
+              </button>
+              <button type="button" data-choice="no" aria-pressed="false" class="seg-btn min-h-11 px-lg rounded-sm text-light-on-surface-variant hover:bg-light-surface font-label text-label-lg">
+                <span data-design-text-token="label-lg">No</span>
+              </button>
+              <button type="button" data-choice="na" aria-pressed="true" class="seg-btn min-h-11 px-lg rounded-sm bg-status-neutral text-on-status-neutral font-label text-label-lg">
+                <span data-design-text-token="label-lg">N/A</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Bottom Sticky Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface border-t border-light-outline-variant px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <button type="button" class="min-h-11 px-lg rounded bg-light-surface border border-light-outline font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low inline-flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+        <span data-design-text-token="label-lg">Previous section</span>
+      </button>
+
+      <p class="font-body text-body-sm text-light-on-surface-variant text-center" data-design-text-token="body-sm">
+        Every No answer must have location, photo and severity before the report can be finished
+      </p>
+
+      <button type="button" class="min-h-11 px-xl rounded bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-on-brand-blue-tint inline-flex items-center gap-sm">
+        <span data-design-text-token="label-lg">Next section</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.sev-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sev-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'sev-btn min-h-11 px-md rounded border border-light-outline bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'sev-btn min-h-11 px-md rounded border-2 border-brand-crimson bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-lg';
+        });
+      });
+
+      const toggle = document.getElementById('quote-toggle');
+      toggle.addEventListener('click', () => {
+        const checked = toggle.getAttribute('aria-checked') === 'true';
+        toggle.setAttribute('aria-checked', String(!checked));
+        const track = toggle.firstElementChild;
+        if (!checked) {
+          track.classList.remove('bg-light-outline', 'justify-start');
+          track.classList.add('bg-brand-blue', 'justify-end');
+        } else {
+          track.classList.remove('bg-brand-blue', 'justify-end');
+          track.classList.add('bg-light-outline', 'justify-start');
+        }
+      });
+    })();
+  </script>
+
+
+<script src="proto.js"></script></body></html>

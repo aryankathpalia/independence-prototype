@@ -1,0 +1,546 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Portal - Riverside Property Management - Independence ITM Platform</title>
+  <script src="assets/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-crimson': '#C41230',
+        'on-brand-crimson': '#FFFFFF',
+        'brand-crimson-tint': '#FEF2F2',
+        'on-brand-crimson-tint': '#991B1B',
+        'brand-blue': '#0066A4',
+        'on-brand-blue': '#FFFFFF',
+        'brand-blue-tint': '#EFF6FF',
+        'on-brand-blue-tint': '#004A79',
+        'sidebar-navy': '#14233C',
+        'on-sidebar-navy': '#F8FAFC',
+        'sidebar-navy-hover': '#1E3254',
+        'on-sidebar-navy-hover': '#FFFFFF',
+        'sidebar-navy-muted': '#94A3B8',
+        'status-critical': '#C2410C',
+        'on-status-critical': '#FFFFFF',
+        'status-critical-tint': '#FFF7ED',
+        'on-status-critical-tint': '#9A3412',
+        'status-warning': '#B45309',
+        'on-status-warning': '#FFFFFF',
+        'status-warning-tint': '#FEF3C7',
+        'on-status-warning-tint': '#92400E',
+        'status-success': '#15803D',
+        'on-status-success': '#FFFFFF',
+        'status-success-tint': '#DCFCE7',
+        'on-status-success-tint': '#166534',
+        'status-neutral': '#475569',
+        'on-status-neutral': '#FFFFFF',
+        'status-neutral-tint': '#F1F5F9',
+        'on-status-neutral-tint': '#334155',
+        'light-primary': '#0066A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#004A79',
+        'light-secondary': '#C41230',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF2F2',
+        'light-on-secondary-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#C41230',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar-width': '224px',
+        'drawer-width': '384px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-slide': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="assets/0c6ec1a12c79.css" rel="stylesheet">
+  <link href="assets/a7b3979a1515.css" rel="stylesheet">
+  <link href="assets/0e5e94c426e8.css" rel="stylesheet">
+  <link href="assets/1ec97bfb6531.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Lighter Customer Portal Top Bar (No Staff Sidebar) -->
+    <header class="bg-light-surface border-b border-light-outline-variant px-xl py-sm flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <div class="border border-light-outline-variant rounded px-md py-xs flex flex-col items-center text-center bg-light-surface">
+          <img src="assets/independence-logo-color.svg" alt="Independence Fire Sprinkler Company" style="height:38px;width:auto;display:block">
+        </div>
+        <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Customer Compliance Portal</span>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <div class="text-right">
+          <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Riverside Property Management</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Owner Account</div>
+        </div>
+        <div class="w-2xl h-2xl rounded-full bg-brand-blue-tint text-on-brand-blue-tint flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">
+          RP
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Portal Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto p-lg grid grid-cols-1 lg:grid-cols-12 gap-lg items-stretch">
+
+      <!-- Left Column: Buildings, Upcoming Visits, Team, Documents -->
+      <div class="lg:col-span-4 flex flex-col gap-lg">
+        <aside aria-label="Your buildings" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Your buildings</h2>
+          </header>
+          <ul class="divide-y divide-light-outline-variant">
+            <li>
+              <button type="button" aria-current="true" class="w-full p-md text-left bg-brand-blue-tint/60 hover:bg-brand-blue-tint flex items-start justify-between gap-sm">
+                <div>
+                  <div class="font-label text-label-lg text-brand-blue" data-design-text-token="label-lg">Riverside Medical Offices</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1450 Example St, Philadelphia</div>
+                </div>
+                <span class="px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">1 open</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full p-md text-left hover:bg-light-surface-container-low flex items-start justify-between gap-sm">
+                <div>
+                  <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Riverside Plaza Garage</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1462 Example St, Philadelphia</div>
+                </div>
+                <span class="px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">Compliant</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full p-md text-left hover:bg-light-surface-container-low flex items-start justify-between gap-sm">
+                <div>
+                  <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Riverside Clinic Annex</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1488 Example St, Philadelphia</div>
+                </div>
+                <span class="px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">Compliant</span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Card 1: Upcoming visits -->
+        <section aria-label="Upcoming visits" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Upcoming visits</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 scheduled</span>
+          </header>
+          <ul class="divide-y divide-light-outline-variant">
+            <li class="p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-brand-blue tabular-nums" data-design-text-token="label-md">Mon 12/21/2026</span>
+                <span class="px-sm py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">Today</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Revisit to test duct detector 1D099, Suite 200 (please clear the storage cabinets)</p>
+            </li>
+            <li class="p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">Wed 01/06/2027</span>
+                <span class="px-sm py-xs rounded-sm bg-status-warning-tint text-on-status-warning-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">Pending quote</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Strobe repair DEF-2048, pending your quote approval</p>
+            </li>
+            <li class="p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">Thu 02/18/2027</span>
+                <span class="px-sm py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">Scheduled</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Quarterly sprinkler inspection</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Card 2: Your Independence team -->
+        <section aria-label="Your Independence team" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Your Independence team</h2>
+          </header>
+          <div class="p-md flex flex-col gap-md">
+            <div class="flex items-start justify-between gap-sm">
+              <div>
+                <div class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">M. Kowalski</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Service Manager</div>
+                <div class="font-body text-body-sm text-brand-blue tabular-nums mt-xs" data-design-text-token="body-sm">484-494-7724</div>
+              </div>
+              <button type="button" class="px-md py-xs rounded border border-light-outline bg-light-surface hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface inline-flex items-center gap-xs shrink-0">
+                <span class="material-symbols-outlined text-[16px]">mail</span>
+                <span data-design-text-token="label-md">Email</span>
+              </button>
+            </div>
+            <div class="pt-md border-t border-light-outline-variant flex items-center justify-between gap-sm">
+              <div>
+                <div class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">A. Rivera</div>
+                <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Assigned Technician</div>
+              </div>
+              <span class="px-sm py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm shrink-0" data-design-text-token="label-sm">NICET II</span>
+            </div>
+            <div class="px-md py-sm rounded bg-brand-crimson-tint border border-brand-crimson/20 flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-brand-crimson shrink-0">emergency</span>
+              <span class="font-label text-label-md text-brand-crimson" data-design-text-token="label-md">24-hour emergency service: 484-494-7724</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 3: Documents -->
+        <section aria-label="Documents" class="flex-1 bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col justify-between">
+          <div>
+            <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Documents</h2>
+            </header>
+            <ul class="divide-y divide-light-outline-variant">
+              <li>
+                <button type="button" class="w-full px-md py-md text-left hover:bg-light-surface-container-low flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Certificate of insurance (PDF)</span>
+                  <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0">download</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="w-full px-md py-md text-left hover:bg-light-surface-container-low flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Fire alarm monitoring certificate</span>
+                  <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0">download</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="w-full px-md py-md text-left hover:bg-light-surface-container-low flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-md text-light-on-surface truncate" data-design-text-token="body-md">Sprinkler hydraulic data sheet</span>
+                  <span class="material-symbols-outlined text-[18px] text-brand-blue shrink-0">download</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <footer class="px-md py-sm border-t border-light-outline-variant bg-light-surface-container-low">
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Certificates current for 2026-2027 compliance period.</p>
+          </footer>
+        </section>
+      </div>
+
+      <!-- Main Area for Selected Building -->
+      <main class="lg:col-span-8 flex flex-col gap-lg">
+
+        <!-- Building Header + Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Riverside Medical Offices</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1450 Example St, Philadelphia, PA</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded border border-light-outline bg-light-surface font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">build</span>
+              <span data-design-text-token="label-md">Request service</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs px-md py-sm rounded bg-brand-blue text-on-brand-blue font-label text-label-md hover:bg-on-brand-blue-tint">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_zip</span>
+              <span data-design-text-token="label-md">Download compliance package for insurer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Status Cards -->
+        <section aria-label="Building compliance summary" class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <article class="bg-light-surface border border-light-outline-variant rounded p-md flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Next inspection due</span>
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">12/14/2027</span>
+          </article>
+
+          <article class="bg-light-surface border border-brand-crimson/30 rounded p-md flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-brand-crimson-tint" data-design-text-token="label-md">Open deficiencies</span>
+            <span class="font-headline text-headline-md text-brand-crimson tabular-nums" data-design-text-token="headline-md">1</span>
+          </article>
+
+          <article class="bg-light-surface border border-status-success/30 rounded p-md flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-status-success-tint" data-design-text-token="label-md">City certification</span>
+            <span class="font-headline text-headline-md text-status-success" data-design-text-token="headline-md">Filed</span>
+          </article>
+        </section>
+
+        <!-- Action Needed + Repair Progress Timeline -->
+        <section aria-label="Action needed" class="flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Action needed</h2>
+
+          <article class="bg-light-surface border border-brand-crimson/40 rounded p-lg flex flex-col gap-md">
+            <div class="flex flex-col sm:flex-row gap-lg items-start">
+              <div class="w-full sm:w-44 h-32 rounded overflow-hidden border border-light-outline-variant shrink-0">
+                <img src="assets/portal_photo.png" alt="Strobe in 2nd FL Suite 230 corridor" class="w-full h-full object-cover">
+              </div>
+
+              <div class="flex-1 flex flex-col gap-sm">
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Impairment</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">DEF-2048 - Quote Q-2026-1187</span>
+                  </div>
+                  <span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$420.00</span>
+                </div>
+
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Strobe did not flash, 2nd FL Suite 230 corridor</h3>
+                <p class="font-body text-body-sm text-on-status-warning-tint bg-status-warning-tint px-md py-xs rounded-sm tabular-nums" data-design-text-token="body-sm">
+                  Repair before 01/28/2027 to avoid a city deficiency notice
+                </p>
+
+                <div class="flex flex-wrap items-center gap-sm pt-xs">
+                  <button type="button" class="px-lg py-sm rounded bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-on-brand-blue-tint">
+                    <span data-design-text-token="label-lg">Approve quote</span>
+                  </button>
+                  <button type="button" class="px-lg py-sm rounded bg-light-surface border border-light-outline font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+                    <span data-design-text-token="label-lg">Ask a question</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Repair Progress Timeline for DEF-2048 -->
+            <div class="pt-md border-t border-light-outline-variant">
+              <div class="font-label text-label-sm text-light-on-surface-variant uppercase mb-sm" data-design-text-token="label-sm">Repair progress (DEF-2048)</div>
+              <ol class="grid grid-cols-2 sm:grid-cols-6 gap-xs">
+                <li class="flex flex-col gap-xs p-xs rounded bg-status-success-tint/50 border border-status-success/30">
+                  <span class="font-label text-label-sm text-on-status-success-tint" data-design-text-token="label-sm">1. Found</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12/14/2026</span>
+                </li>
+                <li class="flex flex-col gap-xs p-xs rounded bg-status-success-tint/50 border border-status-success/30">
+                  <span class="font-label text-label-sm text-on-status-success-tint" data-design-text-token="label-sm">2. Quote sent</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Q-2026-1187</span>
+                </li>
+                <li class="flex flex-col gap-xs p-xs rounded bg-brand-blue-tint border border-brand-blue">
+                  <span class="font-label text-label-sm text-on-brand-blue-tint" data-design-text-token="label-sm">3. Waiting for your approval</span>
+                  <span class="font-body text-body-sm text-brand-blue tabular-nums" data-design-text-token="body-sm">Action needed</span>
+                </li>
+                <li class="flex flex-col gap-xs p-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">4. Repair</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pending</span>
+                </li>
+                <li class="flex flex-col gap-xs p-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">5. Retest</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pending</span>
+                </li>
+                <li class="flex flex-col gap-xs p-xs rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">6. City notice cancelled</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">By 01/28/2027</span>
+                </li>
+              </ol>
+            </div>
+          </article>
+        </section>
+
+        <!-- Systems at this building Table -->
+        <section aria-label="Systems at this building" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Systems at this building</h2>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">System</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Frequency</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Last Inspected</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Next Due</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Status</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Fire alarm</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Annual</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">12/14/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">12/14/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Deficient</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Sprinkler</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Quarterly</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">11/18/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">02/18/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Standpipe</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Annual</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">11/18/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">11/18/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Fire pump</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Weekly churn log, annual flow test</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">06/15/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">06/15/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Backflow</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Annual</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">10/03/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">10/03/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">PWD 79-770 filed</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Fire extinguishers</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Monthly / annual</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">12/01/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">01/01/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span></td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Emergency lighting</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant"><span data-design-text-token="body-sm">Annual 90-min test</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">09/12/2026</span></td>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">09/12/2027</span></td>
+                  <td class="px-md py-sm"><span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Reports Table -->
+        <section aria-label="Inspection reports" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden">
+          <header class="px-lg py-md border-b border-light-outline-variant bg-light-surface-container-low">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Reports</h2>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Date</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">System</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Report No.</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase"><span data-design-text-token="label-sm">Result</span></th>
+                  <th scope="col" class="px-md py-sm font-label text-label-sm text-light-on-surface-variant uppercase text-right"><span data-design-text-token="label-sm">Document</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">12/14/2026</span></td>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Fire Alarm (NFPA 72)</span></td>
+                  <td class="px-md py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">IFS-FA-2026-0412</span></td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Deficient</span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-brand-blue hover:bg-brand-blue-tint">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Download PDF</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">11/18/2026</span></td>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Sprinkler (NFPA 25)</span></td>
+                  <td class="px-md py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">IFS-SP-2026-0794</span></td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-brand-blue hover:bg-brand-blue-tint">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Download PDF</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-md py-sm font-body text-body-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="body-sm">10/03/2026</span></td>
+                  <td class="px-md py-sm font-label text-label-md text-light-on-surface"><span data-design-text-token="label-md">Backflow Prevention</span></td>
+                  <td class="px-md py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">IFS-BF-2026-0512</span></td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded-sm bg-status-success-tint text-on-status-success-tint font-label text-label-sm" data-design-text-token="label-sm">Passed</span>
+                  </td>
+                  <td class="px-md py-sm text-right">
+                    <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-brand-blue hover:bg-brand-blue-tint">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Download PDF</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+
+<script src="proto.js"></script></body></html>

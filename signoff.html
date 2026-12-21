@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off - Independence ITM Platform</title>
+<link rel="stylesheet" href="assets/0c6ec1a12c79.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; background: #F4F6F9; color: #0F172A; }
+header { background: #14233C; color: #F8FAFC; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+header .t { font-weight: 600; font-size: 17px; } header .s { font-size: 13px; color: #94A3B8; }
+.pill { background: #DCFCE7; color: #166534; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.wrap { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 62px); }
+.rail { background: #fff; border-right: 1px solid #E2E8F0; padding: 16px; }
+.rail h4 { font-size: 12px; letter-spacing: .06em; color: #475569; margin: 4px 0 10px; }
+.rail .i { display: flex; justify-content: space-between; padding: 9px 10px; border-radius: 8px; font-size: 14px; color: #334155; }
+.rail .i span.d { color: #15803D; font-size: 12px; font-weight: 600; } .rail .i span.w { color: #B91C1C; font-size: 12px; font-weight: 600; background:#FEE2E2; padding:1px 6px; border-radius:6px }
+.rail .i.a { background: #0066A4; color: #fff; font-weight: 600; }
+main { padding: 24px 28px 110px; }
+h1 { margin: 0 0 4px; font-size: 26px; } .sub { color: #475569; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 10px; font-size: 16px; }
+.chk { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #F1F5F9; font-size: 15px; }
+.chk:first-of-type { border-top: none; }
+.chk input { width: 22px; height: 22px; accent-color: #0066A4; }
+.sigs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.sig label { font-size: 13px; color: #475569; font-weight: 600; display: block; margin-bottom: 6px; }
+canvas { width: 100%; height: 150px; border: 1.5px dashed #94A3B8; border-radius: 8px; background: #FAFBFC; touch-action: none; cursor: crosshair; }
+.sig .meta { font-size: 12px; color: #64748B; margin-top: 5px; display: flex; justify-content: space-between; }
+.sig .meta a { color: #0066A4; cursor: pointer; }
+.sum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sum div { border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px; } .sum b { font-size: 22px; display: block; } .sum span { font-size: 12px; color: #64748B; }
+.bottom { position: fixed; left: 300px; right: 0; bottom: 0; background: #fff; border-top: 1px solid #E2E8F0; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+.btn { border: 1px solid #CBD5E1; background: #fff; border-radius: 8px; padding: 11px 16px; font: 600 14px Inter; cursor: pointer; color: #0F172A; text-decoration: none; }
+.btn.p { background: #0066A4; color: #fff; border: none; padding: 12px 20px; }
+.btn.p:disabled { background: #94A3B8; cursor: not-allowed; }
+#ov { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 50; }
+#ov .box { background: #fff; border-radius: 12px; width: 520px; padding: 22px 24px; }
+#ov h3 { margin: 0 0 12px; } #ov .r { display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 15px; color: #94A3B8; }
+#ov .r.ok { color: #0F172A; } #ov .r.warn { color: #92400E; }
+#ov .r i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CBD5E1; display: inline-block; flex: none; font-style: normal; text-align: center; line-height: 16px; font-size: 12px; }
+#ov .r.ok i { background: #15803D; border-color: #15803D; color: #fff; } #ov .r.warn i { background: #F59E0B; border-color: #F59E0B; color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;gap:14px;align-items:center">
+    <a href="technician.html" class="btn" style="background:#1E3254;border:none;color:#fff;padding:8px 12px">&#8592;</a>
+    <div><div class="t">Riverside Medical Offices, 1450 Example St</div><div class="s">Annual Fire Alarm, NFPA 72</div></div>
+  </div>
+  <div style="display:flex;gap:14px;align-items:center"><span class="pill">Online, all changes synced</span><div style="font-size:13px;font-weight:600">Section 13 of 13</div></div>
+</header>
+<div class="wrap">
+  <aside class="rail">
+    <h4>CITY FORM SECTIONS (TP_009_F)</h4>
+    <div class="i">1 Owner's section<span class="d">Done</span></div>
+    <div class="i">2 Control equipment<span class="d">Done</span></div>
+    <div class="i">3 Panel and power<span class="w">1 issue</span></div>
+    <div class="i">4 Initiating devices<span class="w">1 issue</span></div>
+    <div class="i">5 Notification appliances<span class="w">1 issue</span></div>
+    <div class="i">6 Auxiliary functions<span class="d">Done</span></div>
+    <div class="i">7 Monitoring<span class="d">Done</span></div>
+    <div class="i">8 Device test record<span class="d">Done</span></div>
+    <div class="i">9 Deficiencies<span class="d">Done</span></div>
+    <div class="i">10 Recommendations<span class="d">Done</span></div>
+    <div class="i">11 Restore to normal<span class="d">Done</span></div>
+    <div class="i">12 Notes<span class="d">Done</span></div>
+    <div class="i a">13 Sign-off<span>Active</span></div>
+  </aside>
+  <main>
+    <h1>13 Sign-off</h1>
+    <div class="sub">Confirm the system is back to normal and capture both signatures. The report is generated as soon as you finish.</div>
+    <div class="card">
+      <h3>Inspection summary</h3>
+      <div class="sum">
+        <div><b style="color:#15803D">15 / 16</b><span>devices tested and passed</span></div>
+        <div><b style="color:#B45309">1</b><span>not accessible (1D099)</span></div>
+        <div><b style="color:#C41230">1</b><span>impairment open (strobe)</span></div>
+        <div><b style="color:#15803D">1</b><span>fixed on site (batteries)</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Restore to normal</h3>
+      <label class="chk"><input type="checkbox" class="req"> All systems restored to normal operation</label>
+      <label class="chk"><input type="checkbox" class="req"> Supervising station (Emergency 24) notified that testing is complete</label>
+      <label class="chk"><input type="checkbox" class="req"> Owner informed of all deficiencies, including the open impairment</label>
+    </div>
+    <div class="card">
+      <h3>Signatures</h3>
+      <div class="sigs">
+        <div class="sig"><label>Inspector: Alex Rivera, Lic. 3707-000000</label><canvas id="s1"></canvas><div class="meta"><span>Sign with finger or stylus</span><a data-c="s1">Clear</a></div></div>
+        <div class="sig"><label>Owner / agent: J. Morgan, Facilities</label><canvas id="s2"></canvas><div class="meta"><span>Sign with finger or stylus</span><a data-c="s2">Clear</a></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="bottom">
+  <a class="btn" href="technician.html">&#8249; Previous section</a>
+  <span id="hint" style="font-size:13px;color:#64748B">Tick all three items and capture both signatures to finish</span>
+  <button class="btn p" id="finish" disabled>Finish and generate report</button>
+</div>
+<div id="ov"><div class="box">
+  <h3>Generating report IFS-FA-2026-0412</h3>
+  <div class="r"><i></i>All 16 devices have a result</div>
+  <div class="r"><i></i>Device counts match the device list</div>
+  <div class="r"><i></i>Every No answer has location, photo and severity</div>
+  <div class="r"><i></i>Inspector and owner signatures captured</div>
+  <div class="r" data-w="1"><i></i>1 device not accessible, revisit 12/21/2026</div>
+  <div class="r"><i></i>Customer report, L&amp;I TP_009_F and deficiency notice generated</div>
+</div></div>
+<script>
+(function () {
+  var signed = {};
+  function setup(id) {
+    var c = document.getElementById(id), ctx = c.getContext('2d'), down = false;
+    function size() { var r = c.getBoundingClientRect(); c.width = r.width * 2; c.height = r.height * 2; ctx.scale(2, 2); ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.strokeStyle = '#0B3D91'; }
+    size();
+    function pos(e) { var r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    c.addEventListener('pointerdown', function (e) { down = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); });
+    c.addEventListener('pointermove', function (e) { if (!down) return; var p = pos(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); signed[id] = true; check(); });
+    window.addEventListener('pointerup', function () { down = false; });
+  }
+  setup('s1'); setup('s2');
+  document.querySelectorAll('[data-c]').forEach(function (a) {
+    a.addEventListener('click', function () { var c = document.getElementById(a.dataset.c); c.getContext('2d').clearRect(0, 0, c.width, c.height); signed[a.dataset.c] = false; check(); });
+  });
+  var btn = document.getElementById('finish');
+  function check() {
+    var ok = Array.prototype.every.call(document.querySelectorAll('.req'), function (i) { return i.checked; }) && signed.s1 && signed.s2;
+    btn.disabled = !ok;
+    document.getElementById('hint').textContent = ok ? 'Ready. Validation runs when you finish.' : 'Tick all three items and capture both signatures to finish';
+  }
+  document.querySelectorAll('.req').forEach(function (i) { i.addEventListener('change', check); });
+  btn.addEventListener('click', function () {
+    document.getElementById('ov').style.display = 'flex';
+    var rows = document.querySelectorAll('#ov .r');
+    rows.forEach(function (r, k) {
+      setTimeout(function () { r.classList.add(r.dataset.w ? 'warn' : 'ok'); r.querySelector('i').textContent = r.dataset.w ? '!' : '\u2713'; }, 450 * (k + 1));
+    });
+    setTimeout(function () { location.href = 'inspection-report.html'; }, 450 * rows.length + 900);
+  });
+})();
+</script>
+<script src="proto.js"></script>
+</body>
+</html>

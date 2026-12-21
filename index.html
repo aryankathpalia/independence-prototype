@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independence ITM Platform - Prototype</title>
+<link rel="stylesheet" href="assets/0c6ec1a12c79.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, sans-serif; background: #F4F6F9; color: #0F172A; }
+.hero { background: #14233C; color: #fff; padding: 44px 56px 40px; border-bottom: 5px solid #C41230; }
+.logo { background: #fff; border-radius: 10px; padding: 12px 16px; display: inline-block; }
+.logo img { height: 46px; display: block; }
+.k { margin-top: 28px; font-size: 13px; letter-spacing: .14em; color: #9FB3CC; }
+h1 { font-size: 40px; margin: 8px 0 10px; letter-spacing: -.01em; }
+.hero p { color: #C9D6E6; font-size: 17px; max-width: 760px; margin: 0 0 24px; }
+.start { display: inline-block; background: #C41230; color: #fff; text-decoration: none; padding: 14px 22px; border-radius: 10px; font-weight: 700; font-size: 16px; }
+.start + .start { background: transparent; border: 1px solid #4B6286; margin-left: 10px; font-weight: 600; }
+.wrap { padding: 34px 56px 50px; }
+h2 { font-size: 20px; margin: 0 0 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.c { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+.c:hover { box-shadow: 0 10px 28px rgba(20,35,60,.14); transform: translateY(-2px); }
+.c img { width: 100%; height: 190px; object-fit: cover; object-position: top left; display: block; border-bottom: 1px solid #E2E8F0; background: #F8FAFC; }
+.c .b { padding: 14px 16px 16px; }
+.c .n { font-size: 12px; font-weight: 700; color: #C41230; letter-spacing: .08em; }
+.c .t { font-weight: 700; font-size: 16px; margin: 3px 0 5px; }
+.c .d { font-size: 14px; color: #475569; line-height: 1.45; }
+.sign { height: 190px; background: linear-gradient(135deg,#EEF5FB,#fff); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E2E8F0; font-family: 'DejaVu Serif', Georgia, serif; font-style: italic; font-size: 34px; color: #0B3D91; }
+.docs { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
+.docs a { background: #fff; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px 16px; color: #0066A4; text-decoration: none; font-weight: 600; }
+.note { margin-top: 26px; font-size: 13px; color: #64748B; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="logo"><img src="assets/independence-logo-color.svg" alt="Independence Fire Sprinkler Company"></div>
+  <div class="k">CLICKABLE PROTOTYPE</div>
+  <h1>Inspection Reporting and Compliance Platform</h1>
+  <p>Follow one annual fire alarm inspection at Riverside Medical Offices from the technician's tablet to the finished report, the Philadelphia L&amp;I filing, the customer's repair approval and the service manager's day.</p>
+  <a class="start" href="technician.html">Start the walkthrough &#8594;</a><a class="start" href="docs/IFS-FA-2026-0412-report.pdf" target="_blank">Open the sample report</a>
+</div>
+<div class="wrap">
+  <h2>The 7 steps</h2>
+  <div class="grid">
+    <a class="c" href="technician.html"><img src="thumbs/technician_app_inspection.jpg" alt=""><div class="b"><div class="n">STEP 1</div><div class="t">Technician inspects on the tablet</div><div class="d">Checklist numbered like the city form. Answer No on the strobe and a deficiency is required.</div></div></a>
+    <a class="c" href="signoff.html"><div class="sign">Alex Rivera</div><div class="b"><div class="n">STEP 2</div><div class="t">Sign-off and finish</div><div class="d">Restore to normal, both signatures, then the report is validated and generated.</div></div></a>
+    <a class="c" href="inspection-report.html"><img src="thumbs/inspection_report.jpg" alt=""><div class="b"><div class="n">STEP 3</div><div class="t">Report validated and generated</div><div class="d">Customer report, L&amp;I TP_009_F and the pre-filled deficiency notice from one inspection.</div></div></a>
+    <a class="c" href="deficiencies.html"><img src="thumbs/deficiencies.jpg" alt=""><div class="b"><div class="n">STEP 4</div><div class="t">Deficiency on the 45-day clock</div><div class="d">Quote, work order and the city notice, one click each.</div></div></a>
+    <a class="c" href="city-filings.html"><img src="thumbs/city_filings.jpg" alt=""><div class="b"><div class="n">STEP 5</div><div class="t">City form ready for eCLIPSE</div><div class="d">Download the completed form, upload, and record the confirmation number.</div></div></a>
+    <a class="c" href="customer-portal.html"><img src="thumbs/customer_portal.jpg" alt=""><div class="b"><div class="n">STEP 6</div><div class="t">Customer approves the repair</div><div class="d">The building owner sees the deficiency, the quote and the deadline, and approves.</div></div></a>
+    <a class="c" href="dashboard.html"><img src="thumbs/dashboard.jpg" alt=""><div class="b"><div class="n">STEP 7</div><div class="t">Service manager sees the day</div><div class="d">Technicians, reports on hold, city deadlines and inspections due.</div></div></a>
+  </div>
+  <div class="docs">
+    <a href="docs/IFS-FA-2026-0412-report.pdf" target="_blank">Sample customer report (PDF, 6 pages)</a>
+    <a href="docs/TP_009_F-Riverside-Medical-Offices.pdf" target="_blank">Philadelphia L&amp;I TP_009_F, auto-filled (PDF)</a>
+  </div>
+  <div class="note">Prototype for discussion. All buildings, people and figures are demonstration data. Best viewed on a laptop or desktop screen.</div>
+</div>
+</body>
+</html>

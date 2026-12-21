@@ -1,0 +1,1177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deficiencies - Independence ITM Platform</title>
+  <script src="assets/tailwind.js"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-crimson': '#C41230',
+        'on-brand-crimson': '#FFFFFF',
+        'brand-crimson-tint': '#FEF2F2',
+        'on-brand-crimson-tint': '#991B1B',
+        'brand-blue': '#0066A4',
+        'on-brand-blue': '#FFFFFF',
+        'brand-blue-tint': '#EFF6FF',
+        'on-brand-blue-tint': '#004A79',
+        'sidebar-navy': '#14233C',
+        'on-sidebar-navy': '#F8FAFC',
+        'sidebar-navy-hover': '#1E3254',
+        'on-sidebar-navy-hover': '#FFFFFF',
+        'sidebar-navy-muted': '#94A3B8',
+        'status-critical': '#C2410C',
+        'on-status-critical': '#FFFFFF',
+        'status-critical-tint': '#FFF7ED',
+        'on-status-critical-tint': '#9A3412',
+        'status-warning': '#B45309',
+        'on-status-warning': '#FFFFFF',
+        'status-warning-tint': '#FEF3C7',
+        'on-status-warning-tint': '#92400E',
+        'status-success': '#15803D',
+        'on-status-success': '#FFFFFF',
+        'status-success-tint': '#DCFCE7',
+        'on-status-success-tint': '#166534',
+        'status-neutral': '#475569',
+        'on-status-neutral': '#FFFFFF',
+        'status-neutral-tint': '#F1F5F9',
+        'on-status-neutral-tint': '#334155',
+        'light-primary': '#0066A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EFF6FF',
+        'light-on-primary-container': '#004A79',
+        'light-secondary': '#C41230',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF2F2',
+        'light-on-secondary-container': '#991B1B',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#C41230',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar-width': '224px',
+        'drawer-width': '384px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'drawer-slide': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="assets/0c6ec1a12c79.css" rel="stylesheet">
+  <link href="assets/a7b3979a1515.css" rel="stylesheet">
+  <link href="assets/0e5e94c426e8.css" rel="stylesheet">
+  <link href="assets/1ec97bfb6531.css" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Navy Sidebar -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-sidebar-navy text-on-sidebar-navy flex flex-col justify-between border-r border-sidebar-navy-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <!-- Brand Wordmark -->
+        <div class="px-md py-md border-b border-sidebar-navy-hover">
+          <div class="bg-light-surface rounded px-md py-sm flex flex-col items-center text-center">
+            <img src="assets/independence-logo-color.svg" alt="Independence Fire Sprinkler Company" style="height:44px;width:auto;display:block">
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-md flex flex-col gap-xs">
+          <a href="#dashboard" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#schedule" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Schedule</span>
+          </a>
+          <a href="#inspections" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Inspections</span>
+          </a>
+          <a href="#deficiencies" aria-current="page" class="flex items-center justify-between gap-sm px-md py-sm rounded bg-brand-blue text-on-brand-blue transition-colors duration-state-change">
+            <span class="flex items-center gap-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">report_problem</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Deficiencies</span>
+            </span>
+            <span class="px-sm py-xs rounded-full bg-brand-crimson text-on-brand-crimson font-label text-label-sm tabular-nums" data-design-text-token="label-sm">38</span>
+          </a>
+          <a href="#city-filings" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">City Filings</span>
+          </a>
+          <a href="#customers" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="#invoices" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Invoices</span>
+          </a>
+          <a href="#reports" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-md px-md py-sm rounded text-sidebar-navy-muted hover:bg-sidebar-navy-hover hover:text-on-sidebar-navy-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Service Office Footer -->
+      <div class="p-lg border-t border-sidebar-navy-hover flex items-center gap-md">
+        <div class="w-2xl h-2xl rounded-full bg-sidebar-navy-hover flex items-center justify-center shrink-0">
+          <span class="font-label text-label-md text-on-sidebar-navy" data-design-text-token="label-md">MK</span>
+        </div>
+        <div class="min-w-0">
+          <div class="font-label text-label-md text-on-sidebar-navy" data-design-text-token="label-md">M. Kowalski</div>
+          <div class="font-body text-body-sm text-sidebar-navy-muted" data-design-text-token="body-sm">Phila. Service Office</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace + Right Side Drawer -->
+    <div class="flex-1 min-w-0 flex">
+
+      <!-- Center Main Content -->
+      <main class="flex-1 min-w-0 p-lg flex flex-col gap-lg">
+
+        <!-- Top Page Header -->
+        <header class="flex flex-wrap items-center justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Deficiencies</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Independence Fire Sprinkler Company, Philadelphia L&amp;I 45-Day Compliance Tracker</p>
+          </div>
+          <div class="flex items-center gap-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="export-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-surface text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Export</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- KPI Strip (4 Cards) -->
+        <section aria-label="Deficiency summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-md items-stretch">
+          <!-- KPI 1: Open deficiencies 38 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface border border-light-outline-variant rounded p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Open deficiencies</h2>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">assignment_late</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">38</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Active across 19 buildings</span>
+            </div>
+          </article>
+
+          <!-- KPI 2: Impairments 3 (red) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface border border-brand-crimson/30 rounded p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-brand-crimson-tint" data-design-text-token="label-md">Impairments</h2>
+              <span class="material-symbols-outlined text-[18px] text-brand-crimson" aria-hidden="true">error</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-headline text-headline-lg text-brand-crimson tabular-nums" data-design-text-token="headline-lg">3</p>
+              <span class="font-body text-body-sm text-on-brand-crimson-tint" data-design-text-token="body-sm">Immediate dispatch required</span>
+            </div>
+          </article>
+
+          <!-- KPI 3: Due to L&I within 7 days 6 (amber) -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface border border-status-warning/30 rounded p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-on-status-warning-tint" data-design-text-token="label-md">Due to L&amp;I within 7 days</h2>
+              <span class="material-symbols-outlined text-[18px] text-status-warning" aria-hidden="true">schedule</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-headline text-headline-lg text-status-warning tabular-nums" data-design-text-token="headline-lg">6</p>
+              <span class="font-body text-body-sm text-on-status-warning-tint" data-design-text-token="body-sm">45-day clock expiring</span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Converted to quotes this month 14 -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface border border-light-outline-variant rounded p-lg flex flex-col justify-between gap-sm">
+            <header class="flex items-center justify-between gap-sm">
+              <h2 class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Converted to quotes this month</h2>
+              <span class="material-symbols-outlined text-[18px] text-brand-blue" aria-hidden="true">request_quote</span>
+            </header>
+            <div class="flex flex-col gap-xs">
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">14</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">$24,860 quoted</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section aria-label="Filter deficiencies" class="bg-light-surface border border-light-outline-variant rounded p-md flex flex-wrap items-center gap-sm">
+          <div class="relative flex-1 min-w-[200px]">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search ID, building, or item..." aria-label="Search deficiencies" class="w-full pl-2xl pr-md py-xs rounded border border-light-outline bg-light-surface text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+          </div>
+
+          <select id="filter-building" aria-label="Filter by Building" class="rounded border border-light-outline bg-light-surface py-xs pl-md pr-2xl text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            <option value>Building: All</option>
+            <option value="Riverside Medical">Riverside Medical</option>
+            <option value="Market East Tower">Market East Tower</option>
+            <option value="Schuylkill Commons">Schuylkill Commons</option>
+            <option value="Fairmount Logistics">Fairmount Logistics</option>
+            <option value="Chestnut St. Residence">Chestnut St. Residence</option>
+          </select>
+
+          <select id="filter-customer" aria-label="Filter by Customer" class="rounded border border-light-outline bg-light-surface py-xs pl-md pr-2xl text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            <option value>Customer: All</option>
+            <option value="Penn Valley Health">Penn Valley Health</option>
+            <option value="Keystone Commercial REIT">Keystone Commercial REIT</option>
+            <option value="Delaware River Logistics">Delaware River Logistics</option>
+            <option value="Center City Properties">Center City Properties</option>
+          </select>
+
+          <select id="filter-system" aria-label="Filter by System" class="rounded border border-light-outline bg-light-surface py-xs pl-md pr-2xl text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            <option value>System: All</option>
+            <option value="Fire Alarm">Fire Alarm</option>
+            <option value="Sprinkler">Sprinkler</option>
+            <option value="Standpipe">Standpipe</option>
+            <option value="Fire Pump">Fire Pump</option>
+            <option value="Backflow">Backflow</option>
+          </select>
+
+          <select id="filter-severity" aria-label="Filter by Severity" class="rounded border border-light-outline bg-light-surface py-xs pl-md pr-2xl text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            <option value>Severity: All</option>
+            <option value="Impairment">Impairment</option>
+            <option value="Critical">Critical</option>
+            <option value="Non-critical">Non-critical</option>
+          </select>
+
+          <select id="filter-technician" aria-label="Filter by Technician" class="rounded border border-light-outline bg-light-surface py-xs pl-md pr-2xl text-body-md text-light-on-surface focus:border-brand-blue focus:ring-1 focus:ring-brand-blue">
+            <option value>Technician: All</option>
+            <option value="A. Rivera">A. Rivera</option>
+            <option value="D. Patel">D. Patel</option>
+            <option value="T. Gallagher">T. Gallagher</option>
+            <option value="R. Morales">R. Morales</option>
+          </select>
+        </section>
+
+        <!-- Main Deficiencies Table (Single-line rows, Quote moved to Drawer) -->
+        <!-- COMPONENT: table-interactive -->
+        <section aria-label="Deficiencies table" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex-1 flex flex-col">
+          <div class="overflow-x-auto flex-1">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">ID</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">Building</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">System</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">Item</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">Severity</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">City 45-day clock</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase whitespace-nowrap">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="px-xs py-md font-label text-label-sm text-light-on-surface-variant uppercase text-right whitespace-nowrap">
+                    <span class="sr-only" data-design-text-token="label-sm">Actions</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="deficiencies-tbody" class="divide-y divide-light-outline-variant">
+
+                <!-- Row 1 (Selected by default) -->
+                <tr data-id="DEF-2048" data-building="Riverside Medical" data-customer="Penn Valley Health" data-system="Fire Alarm" data-severity="Impairment" data-tech="A. Rivera" aria-selected="true" class="bg-brand-blue-tint/60 hover:bg-brand-blue-tint cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-brand-blue tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2048</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Riverside Medical</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Fire Alarm</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Horn/strobe 2nd FL Suite 230 did not flash</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint border border-brand-crimson/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-crimson" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Impairment</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-brand-blue rounded-full" style="width: 16%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-brand-blue tabular-nums" data-design-text-token="label-sm">Day 7 of 45, 38 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Quoted</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2048" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2 -->
+                <tr data-id="DEF-2031" data-building="Market East Tower" data-customer="Keystone Commercial REIT" data-system="Sprinkler" data-severity="Impairment" data-tech="T. Gallagher" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2031</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Market East Tower</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Sprinkler</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">4th FL riser control valve tamper switch stuck closed</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint border border-brand-crimson/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-crimson" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Impairment</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-brand-crimson-tint overflow-hidden shrink-0">
+                        <div class="h-full bg-brand-crimson rounded-full" style="width: 100%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-brand-crimson tabular-nums" data-design-text-token="label-sm">Overdue, Day 47</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint font-label text-label-sm" data-design-text-token="label-sm">Notice filed</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2031" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3 -->
+                <tr data-id="DEF-2039" data-building="Market East Tower" data-customer="Keystone Commercial REIT" data-system="Fire Alarm" data-severity="Impairment" data-tech="A. Rivera" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2039</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Market East Tower</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Fire Alarm</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">FACP secondary battery bank failed 24-hr load test</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint border border-brand-crimson/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-brand-crimson" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Impairment</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-status-warning rounded-full" style="width: 93%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-on-status-warning-tint tabular-nums" data-design-text-token="label-sm">Day 42, 3 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Repair scheduled</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2039" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4 -->
+                <tr data-id="DEF-2044" data-building="Schuylkill Commons" data-customer="Center City Properties" data-system="Fire Pump" data-severity="Critical" data-tech="D. Patel" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2044</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Schuylkill Commons</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Fire Pump</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Jockey pump pressure switch failing to hold cut-in</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-critical-tint text-on-status-critical-tint border border-status-critical/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-critical" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-status-warning rounded-full" style="width: 89%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-on-status-warning-tint tabular-nums" data-design-text-token="label-sm">Day 40, 5 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-status-warning-tint text-on-status-warning-tint font-label text-label-sm" data-design-text-token="label-sm">Awaiting approval</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2044" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5 -->
+                <tr data-id="DEF-2052" data-building="Fairmount Logistics" data-customer="Delaware River Logistics" data-system="Standpipe" data-severity="Critical" data-tech="R. Morales" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2052</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Fairmount Logistics</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Standpipe</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Stairwell B 2.5-in hose valve missing cap &amp; gasket</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-critical-tint text-on-status-critical-tint border border-status-critical/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-critical" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-brand-blue rounded-full" style="width: 42%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-brand-blue tabular-nums" data-design-text-token="label-sm">Day 19 of 45, 26 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2052" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 6 -->
+                <tr data-id="DEF-2055" data-building="Chestnut St. Residence" data-customer="Center City Properties" data-system="Backflow" data-severity="Non-critical" data-tech="D. Patel" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2055</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Chestnut St. Residence</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Backflow</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">RPZ #2 relief valve minor weep during annual test</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint border border-light-outline-variant font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Non-critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Not required</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Quoted</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2055" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 7 -->
+                <tr data-id="DEF-2029" data-building="Riverside Medical" data-customer="Penn Valley Health" data-system="Sprinkler" data-severity="Non-critical" data-tech="A. Rivera" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2029</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Riverside Medical</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Sprinkler</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">3 painted pendant heads in 1st FL imaging suite</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint border border-light-outline-variant font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Non-critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Not required</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Repair scheduled</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2029" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 8 -->
+                <tr data-id="DEF-2046" data-building="Penn Medicine Lab" data-customer="Penn Valley Health" data-system="Fire Alarm" data-severity="Critical" data-tech="A. Rivera" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2046</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Penn Medicine Lab</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Fire Alarm</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Duct detector 3B-12 dirty sensor trouble on FACP</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-critical-tint text-on-status-critical-tint border border-status-critical/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-critical" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-brand-blue rounded-full" style="width: 31%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-brand-blue tabular-nums" data-design-text-token="label-sm">Day 14 of 45, 31 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-status-warning-tint text-on-status-warning-tint font-label text-label-sm" data-design-text-token="label-sm">Awaiting approval</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2046" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 9 -->
+                <tr data-id="DEF-2050" data-building="Rittenhouse Plaza" data-customer="Center City Properties" data-system="Sprinkler" data-severity="Critical" data-tech="T. Gallagher" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2050</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Rittenhouse Plaza</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Sprinkler</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Dry pipe air compressor pressure switch out of range</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-critical-tint text-on-status-critical-tint border border-status-critical/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-critical" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-status-warning rounded-full" style="width: 87%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-on-status-warning-tint tabular-nums" data-design-text-token="label-sm">Day 39, 6 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Quoted</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2050" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 10 -->
+                <tr data-id="DEF-2058" data-building="Independence Hall Annex" data-customer="Keystone Commercial REIT" data-system="Standpipe" data-severity="Non-critical" data-tech="R. Morales" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2058</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Independence Hall Annex</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Standpipe</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">FDC siamese check valve clapper signage faded</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint border border-light-outline-variant font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Non-critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Not required</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2058" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 11 -->
+                <tr data-id="DEF-2061" data-building="Navy Yard Bldg 101" data-customer="Delaware River Logistics" data-system="Fire Pump" data-severity="Critical" data-tech="D. Patel" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2061</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Navy Yard Bldg 101</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Fire Pump</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">Diesel pump controller battery charger fault alarm</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-critical-tint text-on-status-critical-tint border border-status-critical/20 font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-status-critical" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <div class="flex items-center gap-xs">
+                      <div class="w-8 h-1.5 rounded-full bg-light-surface-container-high overflow-hidden shrink-0">
+                        <div class="h-full bg-brand-blue rounded-full" style="width: 24%;"></div>
+                      </div>
+                      <span class="font-label text-label-sm text-brand-blue tabular-nums" data-design-text-token="label-sm">Day 11 of 45, 34 left</span>
+                    </div>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-brand-blue-tint text-on-brand-blue-tint font-label text-label-sm" data-design-text-token="label-sm">Repair scheduled</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2061" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 12 -->
+                <tr data-id="DEF-2064" data-building="University City Towers" data-customer="Penn Valley Health" data-system="Backflow" data-severity="Non-critical" data-tech="R. Morales" aria-selected="false" class="hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change">
+                  <td class="px-xs py-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">
+                    <span data-design-text-token="mono-sm">DEF-2064</span>
+                  </td>
+                  <td class="px-xs py-sm max-w-[115px] truncate whitespace-nowrap">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">University City Towers</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="body-sm">Backflow</span>
+                  </td>
+                  <td class="px-xs py-sm font-body text-body-sm text-light-on-surface max-w-[125px] truncate">
+                    <span data-design-text-token="body-sm">DCVA #1 test cock #3 cap missing in basement vault</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint border border-light-outline-variant font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Non-critical</span>
+                    </span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Not required</span>
+                  </td>
+                  <td class="px-xs py-sm whitespace-nowrap">
+                    <span class="inline-flex items-center px-xs py-xs rounded-sm bg-status-neutral-tint text-on-status-neutral-tint font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                  </td>
+                  <td class="px-xs py-sm text-right whitespace-nowrap">
+                    <button type="button" aria-label="Actions for DEF-2064" class="inline-flex items-center justify-center w-lg h-lg rounded text-light-on-surface-variant hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_vert</span>
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer -->
+          <footer class="px-md py-sm bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-md">
+            <span id="table-count-label" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 12 of 38</span>
+            <div class="flex items-center gap-xs">
+              <button type="button" class="px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface-variant hover:bg-light-surface-container">
+                <span data-design-text-token="label-sm">Previous</span>
+              </button>
+              <button type="button" aria-current="page" class="px-sm py-xs rounded border border-brand-blue bg-brand-blue text-on-brand-blue font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">1</span>
+              </button>
+              <button type="button" class="px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface hover:bg-light-surface-container tabular-nums">
+                <span data-design-text-token="label-sm">2</span>
+              </button>
+              <button type="button" class="px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface hover:bg-light-surface-container tabular-nums">
+                <span data-design-text-token="label-sm">3</span>
+              </button>
+              <button type="button" class="px-sm py-xs rounded border border-light-outline bg-light-surface font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+                <span data-design-text-token="label-sm">Next</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+
+      </main>
+
+      <!-- Right Side Drawer for Selected Deficiency -->
+      <!-- COMPONENT: drawer-right -->
+      <aside id="detail-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-title" class="w-drawer-width shrink-0 min-h-[1024px] bg-light-surface border-l border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div>
+          <!-- Drawer Header -->
+          <header class="px-lg py-md border-b border-light-outline-variant flex items-start justify-between gap-sm">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span id="drawer-id" class="font-mono text-mono-sm text-brand-blue tabular-nums" data-design-text-token="mono-sm">DEF-2048</span>
+                <span id="drawer-severity" class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-brand-crimson-tint text-on-brand-crimson-tint border border-brand-crimson/20 font-label text-label-sm" data-design-text-token="label-sm">Impairment</span>
+              </div>
+              <h2 id="drawer-title" class="font-title text-title-md text-light-on-surface text-balance" data-design-text-token="title-md">Horn/strobe 2nd FL Suite 230 did not flash</h2>
+              <p id="drawer-building" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Riverside Medical Offices, 1450 Example St</p>
+            </div>
+            <button id="close-drawer-btn" type="button" aria-label="Close detail drawer" class="p-xs rounded text-light-on-surface-variant hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </header>
+
+          <!-- Drawer Body -->
+          <div class="p-lg flex flex-col gap-lg">
+
+            <!-- Photo Thumbnail -->
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Field Inspection Photo</span>
+              <div class="rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+                <img id="drawer-photo" src="assets/def_photo.png" alt="Wall-mounted fire alarm horn strobe unit in 2nd floor corridor" class="w-full h-40 object-cover">
+              </div>
+            </div>
+
+            <!-- Quote Amount -->
+            <div class="flex items-center justify-between px-md py-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Quote Amount</span>
+              <span id="drawer-quote" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$420.00 (Q-2026-1187)</span>
+            </div>
+
+            <!-- Technician Note -->
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Technician Note</span>
+              <p id="drawer-note" class="font-body text-body-md text-light-on-surface bg-light-surface-container-low border border-light-outline-variant rounded p-md text-pretty" data-design-text-token="body-md">
+                Tested NAC Circuit #3 during annual inspection. Audible horn sounded at 88 dBA, but xenon strobe failed to flash. Verified 24VDC at terminal block; unit requires replacement.
+              </p>
+            </div>
+
+            <!-- Code Reference -->
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Code Reference</span>
+              <div class="px-md py-sm rounded bg-light-surface-container-low border border-light-outline-variant">
+                <span id="drawer-code" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">NFPA 72 Table 14.4.3.2 / Phila. TP_009_F Sec. 7(A)</span>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="flex flex-col gap-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Activity Timeline</span>
+              <ol id="drawer-timeline" class="flex flex-col gap-md pl-sm border-l-2 border-light-outline-variant ml-xs">
+                <li class="relative pl-md">
+                  <span class="w-sm h-sm rounded-full bg-brand-blue absolute -left-[5px] top-1" aria-hidden="true"></span>
+                  <div class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Found by A. Rivera</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12/14/2026</div>
+                </li>
+                <li class="relative pl-md">
+                  <span class="w-sm h-sm rounded-full bg-brand-blue absolute -left-[5px] top-1" aria-hidden="true"></span>
+                  <div class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Quote Q-2026-1187 sent ($420.00)</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">12/15/2026</div>
+                </li>
+                <li class="relative pl-md">
+                  <span class="w-sm h-sm rounded-full bg-brand-crimson absolute -left-[5px] top-1" aria-hidden="true"></span>
+                  <div class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">City L&amp;I deadline (38 days left)</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">01/28/2027</div>
+                </li>
+              </ol>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Drawer Action Footer -->
+        <footer class="p-lg bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-sm">
+          <!-- COMPONENT: button-secondary -->
+          <button id="btn-city-notice" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-light-surface text-brand-crimson border border-brand-crimson font-label text-label-lg hover:bg-brand-crimson-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-crimson transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-brand-crimson" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Generate city deficiency notice (pre-filled)</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="btn-work-order" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md py-sm rounded bg-brand-blue text-on-brand-blue font-label text-label-lg hover:bg-on-brand-blue-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">build</span>
+            <span data-design-text-token="label-lg">Create repair work order</span>
+          </button>
+
+          <div id="drawer-feedback" role="status" class="hidden px-md py-xs rounded bg-status-success-tint text-on-status-success-tint font-label text-label-sm text-center" data-design-text-token="label-sm"></div>
+        </footer>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const detailsMap = {
+        'DEF-2048': {
+          id: 'DEF-2048',
+          severity: 'Impairment',
+          title: 'Horn/strobe 2nd FL Suite 230 did not flash',
+          building: 'Riverside Medical Offices, 1450 Example St',
+          quote: '$420.00 (Q-2026-1187)',
+          note: 'Tested NAC Circuit #3 during annual inspection. Audible horn sounded at 88 dBA, but xenon strobe failed to flash. Verified 24VDC at terminal block; unit requires replacement.',
+          code: 'NFPA 72 Table 14.4.3.2 / Phila. TP_009_F Sec. 7(A)',
+          timeline: [
+            { label: 'Found by A. Rivera', date: '12/14/2026', color: 'bg-brand-blue' },
+            { label: 'Quote Q-2026-1187 sent ($420.00)', date: '12/15/2026', color: 'bg-brand-blue' },
+            { label: 'City L&I deadline (38 days left)', date: '01/28/2027', color: 'bg-brand-crimson' }
+          ]
+        },
+        'DEF-2031': {
+          id: 'DEF-2031',
+          severity: 'Impairment',
+          title: '4th FL riser control valve tamper switch stuck closed',
+          building: 'Market East Tower, 1100 Market St',
+          quote: '$3,280',
+          note: 'OS&Y supervisory tamper switch failed to transmit off-normal signal to FACP when closed 2 turns. Fire watch protocol documented with building chief engineer.',
+          code: 'NFPA 25 Sec. 13.3.3.5 / Phila. Fire Code Sec. 901.7',
+          timeline: [
+            { label: 'Found by T. Gallagher', date: 'Nov 04', color: 'bg-brand-blue' },
+            { label: 'Impairment notice sent to L&I', date: 'Nov 05', color: 'bg-brand-crimson' },
+            { label: 'Quote sent ($3,280)', date: 'Nov 08', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2044': {
+          id: 'DEF-2044',
+          severity: 'Impairment',
+          title: 'Jockey pump pressure switch failing to hold cut-in',
+          building: 'Schuylkill Commons, 2401 Walnut St',
+          quote: '$2,150',
+          note: 'Main electric fire pump cycling every 18 minutes due to jockey pump pressure switch drift. Replacement Mercoid switch ordered.',
+          code: 'NFPA 25 Table 8.1.1.2 / Phila. TP_009_S Sec. 4(B)',
+          timeline: [
+            { label: 'Found by D. Patel', date: 'Nov 11', color: 'bg-brand-blue' },
+            { label: 'Quote sent ($2,150)', date: 'Nov 14', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2052': {
+          id: 'DEF-2052',
+          severity: 'Critical',
+          title: 'Stairwell B 2.5-in hose valve missing cap & gasket',
+          building: 'Fairmount Logistics Hub, 3820 Spring Garden',
+          quote: '$485',
+          note: 'Class I standpipe outlet on 3rd floor landing missing brass thread cap and swivel gasket; threads intact.',
+          code: 'NFPA 25 Sec. 6.2.1 / Phila. Fire Code Sec. 905.3',
+          timeline: [
+            { label: 'Found by R. Morales', date: 'Dec 02', color: 'bg-brand-blue' },
+            { label: 'Quote drafted ($485)', date: 'Dec 04', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2055': {
+          id: 'DEF-2055',
+          severity: 'Non-critical',
+          title: 'RPZ #2 relief valve minor weep during annual test',
+          building: 'Chestnut St. Residence, 1720 Chestnut St',
+          quote: '$790',
+          note: '4-inch Ames RPZ assembly relief valve dripping 12 drops/min at static pressure. Check #1 rubber disc kit recommended.',
+          code: 'NFPA 25 Sec. 13.7.2 / PWD Backflow Reg. 4.2',
+          timeline: [
+            { label: 'Found by D. Patel', date: 'Dec 09', color: 'bg-brand-blue' },
+            { label: 'Quote sent ($790)', date: 'Dec 11', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2029': {
+          id: 'DEF-2029',
+          severity: 'Non-critical',
+          title: '3 painted pendant heads in 1st FL imaging suite',
+          building: 'Riverside Medical Offices, 1450 Example St',
+          quote: '$640',
+          note: 'Replaced 3 QR 155F concealed pendant sprinklers fouled with latex paint during suite renovation. Escutcheons seated flush.',
+          code: 'NFPA 25 Sec. 5.2.1.1.1',
+          timeline: [
+            { label: 'Found by A. Rivera', date: 'Nov 18', color: 'bg-brand-blue' },
+            { label: 'Repair completed', date: 'Dec 10', color: 'bg-status-success' }
+          ]
+        },
+        'DEF-2039': {
+          id: 'DEF-2039',
+          severity: 'Impairment',
+          title: 'FACP secondary battery bank failed 24-hr load test',
+          building: 'Market East Tower, 1100 Market St',
+          quote: '$1,920',
+          note: 'Two 12V 18Ah sealed lead-acid batteries dropped below 20.4VDC under alarm load after 6 minutes.',
+          code: 'NFPA 72 Table 14.4.3.2 / Phila. TP_009_F Sec. 7(A)',
+          timeline: [
+            { label: 'Found by A. Rivera', date: 'Nov 09', color: 'bg-brand-blue' },
+            { label: 'Customer approved ($1,920)', date: 'Nov 15', color: 'bg-status-success' },
+            { label: 'Repair scheduled', date: 'Dec 23', color: 'bg-brand-crimson' }
+          ]
+        },
+        'DEF-2046': {
+          id: 'DEF-2046',
+          severity: 'Critical',
+          title: 'Duct detector 3B-12 dirty sensor trouble on FACP',
+          building: 'Penn Medicine Lab, 3400 Civic Center Blvd',
+          quote: '$560',
+          note: 'Photoelectric duct smoke detector on AHU-3B reporting 94% obscuration drift trouble. Housing requires cleaning and recalibration.',
+          code: 'NFPA 72 Table 14.4.3.2 / Phila. TP_009_F Sec. 6(C)',
+          timeline: [
+            { label: 'Found by A. Rivera', date: 'Dec 07', color: 'bg-brand-blue' },
+            { label: 'Quote Q-2026-1192 sent ($560)', date: 'Dec 09', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2050': {
+          id: 'DEF-2050',
+          severity: 'Critical',
+          title: 'Dry pipe air compressor pressure switch out of range',
+          building: 'Rittenhouse Plaza, 1900 Walnut St',
+          quote: '$1,140',
+          note: 'Garage dry valve supervisory low-air switch activating at 18 psi instead of 30 psi cut-in threshold.',
+          code: 'NFPA 25 Sec. 13.4.4.2 / Phila. TP_013_F Sec. 5(B)',
+          timeline: [
+            { label: 'Found by T. Gallagher', date: 'Nov 12', color: 'bg-brand-blue' },
+            { label: 'Quote sent ($1,140)', date: 'Nov 15', color: 'bg-brand-blue' },
+            { label: 'City L&I deadline (6 days left)', date: 'Dec 27', color: 'bg-brand-crimson' }
+          ]
+        },
+        'DEF-2058': {
+          id: 'DEF-2058',
+          severity: 'Non-critical',
+          title: 'FDC siamese check valve clapper signage faded',
+          building: 'Independence Hall Annex, 520 Chestnut St',
+          quote: '$240',
+          note: 'Exterior fire department connection identification plate illegible; replacement engraved aluminum plate quoted.',
+          code: 'NFPA 25 Sec. 13.8.1',
+          timeline: [
+            { label: 'Found by R. Morales', date: 'Dec 11', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2061': {
+          id: 'DEF-2061',
+          severity: 'Critical',
+          title: 'Diesel pump controller battery charger fault alarm',
+          building: 'Navy Yard Bldg 101, 4747 S Broad St',
+          quote: '$1,680',
+          note: 'Bank B charger board failing to maintain float voltage on 24V diesel fire pump starting batteries.',
+          code: 'NFPA 25 Sec. 8.3.2 / Phila. TP_013_F Sec. 8(A)',
+          timeline: [
+            { label: 'Found by D. Patel', date: 'Dec 10', color: 'bg-brand-blue' },
+            { label: 'Repair scheduled', date: 'Dec 29', color: 'bg-brand-blue' }
+          ]
+        },
+        'DEF-2064': {
+          id: 'DEF-2064',
+          severity: 'Non-critical',
+          title: 'DCVA #1 test cock #3 cap missing in basement vault',
+          building: 'University City Towers, 3700 Market St',
+          quote: '$165',
+          note: '1/4-inch brass test cock plug missing on 6-inch double check valve assembly. No leak observed at shutoff.',
+          code: 'NFPA 25 Sec. 13.7.1 / PWD Backflow Reg. 4.1',
+          timeline: [
+            { label: 'Found by R. Morales', date: 'Dec 16', color: 'bg-brand-blue' }
+          ]
+        }
+      };
+
+      const tbody = document.getElementById('deficiencies-tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const drawer = document.getElementById('detail-drawer');
+      const drawerFeedback = document.getElementById('drawer-feedback');
+
+      function showFeedback(msg) {
+        drawerFeedback.textContent = msg;
+        drawerFeedback.classList.remove('hidden');
+        setTimeout(() => drawerFeedback.classList.add('hidden'), 3000);
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => {
+            r.setAttribute('aria-selected', 'false');
+            r.classList.remove('bg-brand-blue-tint/60');
+          });
+          row.setAttribute('aria-selected', 'true');
+          row.classList.add('bg-brand-blue-tint/60');
+          drawer.classList.remove('hidden');
+
+          const data = detailsMap[row.dataset.id];
+          if (!data) return;
+          document.getElementById('drawer-id').textContent = data.id;
+          document.getElementById('drawer-severity').textContent = data.severity;
+          document.getElementById('drawer-title').textContent = data.title;
+          document.getElementById('drawer-building').textContent = data.building;
+          document.getElementById('drawer-quote').textContent = data.quote;
+          document.getElementById('drawer-note').textContent = data.note;
+          document.getElementById('drawer-code').textContent = data.code;
+
+          const tl = document.getElementById('drawer-timeline');
+          tl.innerHTML = data.timeline.map((step) => `
+            <li class="relative pl-md">
+              <span class="w-sm h-sm rounded-full ${step.color} absolute -left-[5px] top-1" aria-hidden="true"></span>
+              <div class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">${step.label}</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">${step.date}</div>
+            </li>
+          `).join('');
+        });
+      });
+
+      function applyFilters() {
+        const q = document.getElementById('search-input').value.trim().toLowerCase();
+        const b = document.getElementById('filter-building').value;
+        const c = document.getElementById('filter-customer').value;
+        const s = document.getElementById('filter-system').value;
+        const sev = document.getElementById('filter-severity').value;
+        const t = document.getElementById('filter-technician').value;
+
+        let visible = 0;
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const match =
+            (!q || text.includes(q)) &&
+            (!b || row.dataset.building === b) &&
+            (!c || row.dataset.customer === c) &&
+            (!s || row.dataset.system === s) &&
+            (!sev || row.dataset.severity === sev) &&
+            (!t || row.dataset.tech === t);
+          row.classList.toggle('hidden', !match);
+          if (match) visible += 1;
+        });
+        document.getElementById('table-count-label').textContent = `Showing ${visible} of 38`;
+      }
+
+      ['search-input', 'filter-building', 'filter-customer', 'filter-system', 'filter-severity', 'filter-technician'].forEach((id) => {
+        const el = document.getElementById(id);
+        el.addEventListener(id === 'search-input' ? 'input' : 'change', applyFilters);
+      });
+
+      document.getElementById('close-drawer-btn').addEventListener('click', () => {
+        drawer.classList.add('hidden');
+      });
+
+      document.getElementById('btn-city-notice').addEventListener('click', () => {
+        const id = document.getElementById('drawer-id').textContent;
+        showFeedback(`Pre-filled Phila. L&I Deficiency Notice ready for ${id}.`);
+      });
+
+      document.getElementById('btn-work-order').addEventListener('click', () => {
+        const id = document.getElementById('drawer-id').textContent;
+        showFeedback(`Repair work order created for ${id}.`);
+      });
+    })();
+  </script>
+
+
+<script src="proto.js"></script></body></html>
