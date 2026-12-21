@@ -1,8 +1,8 @@
 /* Independence ITM Platform - clickable prototype glue.
    Links the Stitch screens into one walkthrough and adds the key interactions. */
 (function () {
-  var REPORT = 'IFS-FA-2026-0412-report.pdf';
-  var CITY = 'TP_009_F-Riverside-Medical-Offices.pdf';
+  var REPORT = 'docs/IFS-FA-2026-0412-report.pdf';
+  var CITY = 'docs/TP_009_F-Riverside-Medical-Offices.pdf';
   var STEPS = [
     ['technician.html', 'Technician inspects on the tablet'],
     ['signoff.html', 'Sign-off and finish'],
